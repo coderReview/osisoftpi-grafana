@@ -32,6 +32,8 @@ release commands.
   latest golangci-lint; its `errcheck` reports values received from an error channel and then discarded)
 - End-to-end: CI runs the Playwright tests (`tests/`) against every Grafana version resolved from
   `grafanaDependency`, from 11.6 to nightly. Grafana 11.6 must keep working.
+- Against PI Web API: for changes to queries, query editors, annotations, variables or datasource requests, test
+  with the PI Web API simulator and compare with `master` as described in `docs/testing-with-simulator.md`.
 
 ## Dependencies
 

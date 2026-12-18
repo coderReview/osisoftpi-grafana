@@ -6,6 +6,8 @@
 - Frontend: `npm ci`, `npm run dev` (watch) or `npm run build`; checks: `npm run typecheck`, `npm run lint`, `npm run test:ci`
 - Backend: `mage -v build:linux` (or `mage -v` for every platform); checks: `golangci-lint run ./pkg/...`, `go test ./pkg/...`
 - End-to-end tests: `npm run server` starts Grafana with the plugin, then `npm run e2e`
+- Testing against PI Web API (queries, annotations, editors, shared dashboards, regression checks against `master`):
+  see [docs/testing-with-simulator.md](docs/testing-with-simulator.md)
 
 ## Releasing
 
