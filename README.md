@@ -49,19 +49,19 @@ configuring PI Web API.
 
 Query options:
 
-| Option | Description |
-| --- | --- |
-| Calculation | PI Web API expression applied to every attribute, e.g. `'.' * 2` (`'.'` is the attribute or point). |
-| Use Last Value | Only the value at the end of the time range. `Ignore end time` returns the last value of the stream instead. |
-| Digital States | Shows digital state names instead of their codes. |
-| Replace Bad Data | Replacement of bad values (e.g. `Shutdown`, `Calc Failed`): `Null`, `Drop`, `Previous`, `0` or `Keep` (the bad value itself: the state name in text series and with Digital States, its code in numeric series). |
-| Use unit from datapoints | Adds the unit of the point or attribute to the series (requires "Enable Unit From Data"). |
-| Interpolate | Interpolated values every `Interpolate Period` (default: time range / panel width). |
-| Recorded Values | Values as recorded in PI, up to `Max Recorded Values` (default 1000), with the given `Boundary Type` (default `Inside`). |
-| Summary | Summary values (`Average`, `Maximum`, ...) per `Summary Period`, with the `Summary Basis` of PI Web API. |
-| Enable Streaming | Live values, see [Live streaming](#live-streaming). |
-| Display Name | Name of the series; multi-value variables are replaced with the values of each series, e.g. `${element} ${attribute}`. With `Enable Regex Replace`, the name is changed with a regular expression (`Search`, `Replace`). |
-| Ignore API Error? | Errors of PI Web API are not shown in the panel. |
+| Option                   | Description                                                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Calculation              | PI Web API expression applied to every attribute, e.g. `'.' * 2` (`'.'` is the attribute or point).                                                                                                                      |
+| Use Last Value           | Only the value at the end of the time range. `Ignore end time` returns the last value of the stream instead.                                                                                                             |
+| Digital States           | Shows digital state names instead of their codes.                                                                                                                                                                        |
+| Replace Bad Data         | Replacement of bad values (e.g. `Shutdown`, `Calc Failed`): `Null`, `Drop`, `Previous`, `0` or `Keep` (the bad value itself: the state name in text series and with Digital States, its code in numeric series).         |
+| Use unit from datapoints | Adds the unit of the point or attribute to the series (requires "Enable Unit From Data").                                                                                                                                |
+| Interpolate              | Interpolated values every `Interpolate Period` (default: time range / panel width).                                                                                                                                      |
+| Recorded Values          | Values as recorded in PI, up to `Max Recorded Values` (default 1000), with the given `Boundary Type` (default `Inside`).                                                                                                 |
+| Summary                  | Summary values (`Average`, `Maximum`, ...) per `Summary Period`, with the `Summary Basis` of PI Web API.                                                                                                                 |
+| Enable Streaming         | Live values, see [Live streaming](#live-streaming).                                                                                                                                                                      |
+| Display Name             | Name of the series; multi-value variables are replaced with the values of each series, e.g. `${element} ${attribute}`. With `Enable Regex Replace`, the name is changed with a regular expression (`Search`, `Replace`). |
+| Ignore API Error?        | Errors of PI Web API are not shown in the panel.                                                                                                                                                                         |
 
 Without Interpolate, Recorded Values or Summary, the plot values of PI Web API are returned, sized to the panel width
 (with a calculation: the calculated values at each recorded event).
@@ -110,11 +110,11 @@ Query variables list AF servers, databases, elements, attributes, PI servers and
 
 ![variable_query.png](https://github.com/GridProtectionAlliance/osisoftpi-grafana/raw/master/docs/img/variable_query.png)
 
-| Example | Values |
-| --- | --- |
-| `points PIT-*` | PI points whose name starts with `PIT-` |
-| `elements AFSERVER\Database\Plant searchFullHierarchy=true templateName=Pump` | every pump below `Plant` |
-| `attributes AFSERVER\Database\Plant\$tank valueType=Double` | numeric attributes of the selected tank |
+| Example                                                                       | Values                                  |
+| ----------------------------------------------------------------------------- | --------------------------------------- |
+| `points PIT-*`                                                                | PI points whose name starts with `PIT-` |
+| `elements AFSERVER\Database\Plant searchFullHierarchy=true templateName=Pump` | every pump below `Plant`                |
+| `attributes AFSERVER\Database\Plant\$tank valueType=Double`                   | numeric attributes of the selected tank |
 
 The types are `servers`, `databases`, `elements`, `attributes`, `dataservers` and `points`; the options are the PI Web
 API search parameters (name, category and template filters, sorting and paging). JSON variable queries of earlier

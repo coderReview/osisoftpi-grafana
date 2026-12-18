@@ -137,4 +137,3 @@ export function metricQueryTransform(response: PiwebapiRsp[]): MetricFindValue[]
     } as MetricFindValue;
   });
 }
-

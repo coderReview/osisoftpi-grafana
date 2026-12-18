@@ -25,23 +25,23 @@ Every error and warning has an `errorType` and an `errorSource` field. `errorSou
 plugin, and `downstream` for PI Web API and for problems of the query or the configuration: the error sources
 Grafana uses for the requests of a datasource. The same source is set on the error of the query response.
 
-| `errorType` | `errorSource` | Level | Meaning |
-|---|---|---|---|
-| `invalid_query` | downstream | warn | The saved query cannot be read, or its target is empty or invalid |
-| `template_variable` | downstream | warn | The template variables cannot be expanded, or expand into more than 1000 targets |
-| `not_found` | downstream | warn | PI Web API returned 404: the PI point or AF path does not exist |
-| `piwebapi_bad_request` | downstream | warn | PI Web API returned 400, e.g. an invalid time range or calculation expression |
-| `auth` | downstream | error | PI Web API returned 401 or 403 |
-| `piwebapi_error` | downstream | error | PI Web API returned another error status (5xx, 409, …) |
-| `piwebapi_unreachable` | downstream | error | No response from PI Web API: connection refused, DNS, TLS or timeout |
-| `response_decode` | plugin | error | PI Web API answered, but the plugin cannot read the response |
-| `value_conversion` | plugin | warn | A value returned by PI Web API does not fit the type of the series |
-| `path_not_allowed` | downstream | warn | The resource proxy refused a path |
-| `invalid_setting` | downstream | warn | A datasource setting is invalid and its default is used |
-| `stream_connect` | downstream | error | The WebSocket connection of live streaming failed or was lost |
-| `stream_fill` | downstream | warn | Filling the gap of a live stream after a reconnect failed |
-| `stream_send` | plugin | error | Sending live values to Grafana failed |
-| `internal` | plugin | error | An unexpected error in the plugin |
+| `errorType`            | `errorSource` | Level | Meaning                                                                          |
+| ---------------------- | ------------- | ----- | -------------------------------------------------------------------------------- |
+| `invalid_query`        | downstream    | warn  | The saved query cannot be read, or its target is empty or invalid                |
+| `template_variable`    | downstream    | warn  | The template variables cannot be expanded, or expand into more than 1000 targets |
+| `not_found`            | downstream    | warn  | PI Web API returned 404: the PI point or AF path does not exist                  |
+| `piwebapi_bad_request` | downstream    | warn  | PI Web API returned 400, e.g. an invalid time range or calculation expression    |
+| `auth`                 | downstream    | error | PI Web API returned 401 or 403                                                   |
+| `piwebapi_error`       | downstream    | error | PI Web API returned another error status (5xx, 409, …)                           |
+| `piwebapi_unreachable` | downstream    | error | No response from PI Web API: connection refused, DNS, TLS or timeout             |
+| `response_decode`      | plugin        | error | PI Web API answered, but the plugin cannot read the response                     |
+| `value_conversion`     | plugin        | warn  | A value returned by PI Web API does not fit the type of the series               |
+| `path_not_allowed`     | downstream    | warn  | The resource proxy refused a path                                                |
+| `invalid_setting`      | downstream    | warn  | A datasource setting is invalid and its default is used                          |
+| `stream_connect`       | downstream    | error | The WebSocket connection of live streaming failed or was lost                    |
+| `stream_fill`          | downstream    | warn  | Filling the gap of a live stream after a reconnect failed                        |
+| `stream_send`          | plugin        | error | Sending live values to Grafana failed                                            |
+| `internal`             | plugin        | error | An unexpected error in the plugin                                                |
 
 Each failing query target is logged once with `query_target_failed` (`annotation_query_failed` for annotation
 queries): count these lines to get the failures per error type, dashboard or target. The other lines add details
@@ -49,31 +49,31 @@ of the same failure (e.g. the start of an unreadable response).
 
 ## Messages
 
-| `msg` | Level | Fields |
-|---|---|---|
-| `query_target_failed` | by error type | `refId`, `target`, `status`, `error`, `hideError`, `queryType`, `nodata`, `startTime`, `endTime`, `webId`, `request`, `webIdRequest`, `savedByPluginVersion` |
-| `query_canceled` | debug | as `query_target_failed`: Grafana cancelled the query (the panel was refreshed or closed) |
-| `query_unreadable` | warn | `refId`, `error`, `query` (start of the saved query) |
-| `batch_request_failed` | by error type | `status`, `error`, `targets` |
-| `piwebapi_response_unreadable` | error | `reason`, `status`, `bodySize`, `body` (start of the response), `error`, `refId`, `target` |
-| `value_conversion_failed` | warn | `refId`, `target`, `webId`, `valueType`, `seriesType`, `timestamp`, `value`, `valueKind`, `good`, `questionable`, `substituted`, `nodata`, `error` |
-| `display_regex_invalid` | warn | `refId`, `target`, `search`, `error` |
-| `annotation_query_failed` | by error type | `refId`, `status`, `error` |
-| `annotation_attribute_failed` | by error type | `refId`, `status`, `error` |
-| `resource_path_not_allowed` | warn | `path` |
-| `resource_request_failed` | by error type | `path`, `status`, `error` |
-| `invalid_setting` | warn | `setting`, `value`, `default`, `error` |
-| `response_body_close_failed` | error | `error` |
-| `stream_connect_failed` | error | `url`, `status`, `error` |
-| `stream_connection_lost` | warn | `connectionKey`, `error`: the streams of the connection reconnect |
-| `stream_reconnect_failed` | warn | `path`, `webId`, `attempt`, `error` |
-| `stream_reconnect_exhausted` | error | `path`, `webId`, `attempts` |
-| `stream_fill_failed` | warn | `path`, `webId`, `requestErrorType`, `status`, `error` (`bodySize`, `body` when the values cannot be read) |
-| `stream_message_unreadable` | error | `connectionKey`, `bodySize`, `body`, `error` |
-| `stream_send_failed` | error | `path`, `webId`, `error` (`keepalive=true` for a keepalive) |
-| `stream_values_dropped` | warn | `connectionKey`, `webId`, `error` |
-| `datasource_created`, `stream_connection_opened`, `stream_connection_orphan_closed`, `stream_gap_filled`, `stream_reconnecting`, `stream_reconnected`, `stream_stopped`, `webid_cache_cleaned` | info | |
-| `value_missing`, `value_converted`, `bad_value_replaced`, `frame_built`, `response_cache_hit`, `response_cache_set`, `calculation_request`, `webid_cache_hit`, `webid_cache_expired`, `stream_*` | debug | |
+| `msg`                                                                                                                                                                                            | Level         | Fields                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `query_target_failed`                                                                                                                                                                            | by error type | `refId`, `target`, `status`, `error`, `hideError`, `queryType`, `nodata`, `startTime`, `endTime`, `webId`, `request`, `webIdRequest`, `savedByPluginVersion` |
+| `query_canceled`                                                                                                                                                                                 | debug         | as `query_target_failed`: Grafana cancelled the query (the panel was refreshed or closed)                                                                    |
+| `query_unreadable`                                                                                                                                                                               | warn          | `refId`, `error`, `query` (start of the saved query)                                                                                                         |
+| `batch_request_failed`                                                                                                                                                                           | by error type | `status`, `error`, `targets`                                                                                                                                 |
+| `piwebapi_response_unreadable`                                                                                                                                                                   | error         | `reason`, `status`, `bodySize`, `body` (start of the response), `error`, `refId`, `target`                                                                   |
+| `value_conversion_failed`                                                                                                                                                                        | warn          | `refId`, `target`, `webId`, `valueType`, `seriesType`, `timestamp`, `value`, `valueKind`, `good`, `questionable`, `substituted`, `nodata`, `error`           |
+| `display_regex_invalid`                                                                                                                                                                          | warn          | `refId`, `target`, `search`, `error`                                                                                                                         |
+| `annotation_query_failed`                                                                                                                                                                        | by error type | `refId`, `status`, `error`                                                                                                                                   |
+| `annotation_attribute_failed`                                                                                                                                                                    | by error type | `refId`, `status`, `error`                                                                                                                                   |
+| `resource_path_not_allowed`                                                                                                                                                                      | warn          | `path`                                                                                                                                                       |
+| `resource_request_failed`                                                                                                                                                                        | by error type | `path`, `status`, `error`                                                                                                                                    |
+| `invalid_setting`                                                                                                                                                                                | warn          | `setting`, `value`, `default`, `error`                                                                                                                       |
+| `response_body_close_failed`                                                                                                                                                                     | error         | `error`                                                                                                                                                      |
+| `stream_connect_failed`                                                                                                                                                                          | error         | `url`, `status`, `error`                                                                                                                                     |
+| `stream_connection_lost`                                                                                                                                                                         | warn          | `connectionKey`, `error`: the streams of the connection reconnect                                                                                            |
+| `stream_reconnect_failed`                                                                                                                                                                        | warn          | `path`, `webId`, `attempt`, `error`                                                                                                                          |
+| `stream_reconnect_exhausted`                                                                                                                                                                     | error         | `path`, `webId`, `attempts`                                                                                                                                  |
+| `stream_fill_failed`                                                                                                                                                                             | warn          | `path`, `webId`, `requestErrorType`, `status`, `error` (`bodySize`, `body` when the values cannot be read)                                                   |
+| `stream_message_unreadable`                                                                                                                                                                      | error         | `connectionKey`, `bodySize`, `body`, `error`                                                                                                                 |
+| `stream_send_failed`                                                                                                                                                                             | error         | `path`, `webId`, `error` (`keepalive=true` for a keepalive)                                                                                                  |
+| `stream_values_dropped`                                                                                                                                                                          | warn          | `connectionKey`, `webId`, `error`                                                                                                                            |
+| `datasource_created`, `stream_connection_opened`, `stream_connection_orphan_closed`, `stream_gap_filled`, `stream_reconnecting`, `stream_reconnected`, `stream_stopped`, `webid_cache_cleaned`   | info          |                                                                                                                                                              |
+| `value_missing`, `value_converted`, `bad_value_replaced`, `frame_built`, `response_cache_hit`, `response_cache_set`, `calculation_request`, `webid_cache_hit`, `webid_cache_expired`, `stream_*` | debug         |                                                                                                                                                              |
 
 `status` is the HTTP status returned by PI Web API (0 when it did not answer). `queryType` is `plot`, `recorded`,
 `interpolated`, `summary`, `lastValue` or `calculation`, and `nodata` the "Replace Bad Data" option. `value` is cut

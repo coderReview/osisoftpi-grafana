@@ -1,6 +1,6 @@
 name: Enhancement
 description: Suggest a new feature or an improvement
-labels: ["enhancement"]
+labels: ['enhancement']
 body:
   - type: textarea
     id: problem
@@ -41,7 +41,7 @@ body:
     id: versions
     attributes:
       label: Plugin and Grafana versions you use
-      placeholder: "plugin 6.0.0, Grafana 12.4.1"
+      placeholder: 'plugin 6.0.0, Grafana 12.4.1'
   - type: textarea
     id: context
     attributes:

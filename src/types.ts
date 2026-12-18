@@ -31,7 +31,7 @@ export interface PiWebAPIEnable {
 
 export interface PiWebAPIRegex extends PiWebAPIEnable {
   search?: string;
-  replace?: string
+  replace?: string;
 }
 
 export interface PiWebAPIRecordedValue extends PiWebAPIEnable {
@@ -45,10 +45,10 @@ export interface PiWebAPIInterpolate extends PiWebAPIEnable {
 
 export interface PiWebAPISummary extends PiWebAPIEnable {
   types?: Array<SelectableValue<PIWebAPISelectableValue>>;
-  basis?: string,
-  duration?: string,
-  sampleTypeInterval?: boolean,
-  sampleInterval?: string
+  basis?: string;
+  duration?: string;
+  sampleTypeInterval?: boolean;
+  sampleInterval?: string;
 }
 
 export interface PIWebAPIQuery extends DataQuery {
@@ -67,7 +67,7 @@ export interface PIWebAPIQuery extends DataQuery {
   hideError?: boolean;
   isAnnotation?: boolean;
   display?: any;
-  nodata?: string,
+  nodata?: string;
   enableStreaming?: any;
   expression?: string;
   rawQuery?: boolean;
@@ -100,7 +100,7 @@ export const defaultQuery: Partial<PIWebAPIQuery> = {
     basis: 'EventWeighted',
     duration: '',
     sampleTypeInterval: false,
-    sampleInterval: ''
+    sampleInterval: '',
   },
   expression: '',
   interpolate: { enable: false },

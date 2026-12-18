@@ -262,7 +262,9 @@ describe('PIWebAPIQueryEditor', () => {
       await rerender({ query: switched }); // Grafana passes the changed query back
 
       // the lookup answers late, with the attributes of the AF element
-      await act(async () => pending.forEach((resolve) => resolve([{ Path: '\\\\AFSIM\\TankControlSim|Level', WebId: 'w' }])));
+      await act(async () =>
+        pending.forEach((resolve) => resolve([{ Path: '\\\\AFSIM\\TankControlSim|Level', WebId: 'w' }]))
+      );
       await settle();
 
       expect(lastQuery(onChange)).toMatchObject({ isPiPoint: true, attributes: [], target: 'PISIM;' });

@@ -63,9 +63,10 @@ const targetAttributes = (names: string[]): Array<SelectableValue<PIWebAPISelect
 const CustomLabelComponent = (props: any) => {
   if (props.value) {
     return (
-      <div 
-        style={{width: props.width, marginRight: props.marginRight}} 
-        className={`gf-form-label ${props.value.type === 'template' ? 'query-keyword' : ''}`}>
+      <div
+        style={{ width: props.width, marginRight: props.marginRight }}
+        className={`gf-form-label ${props.value.type === 'template' ? 'query-keyword' : ''}`}
+      >
         {props.label ?? '--no label--'}
       </div>
     );
@@ -82,7 +83,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
   availableAttributes: any = {};
   summaryTypes: string[];
   calculationBasis: string[];
-  recordedBoundaryTypes: string [];
+  recordedBoundaryTypes: string[];
   noDataReplacement: string[];
   state: State = {
     segments: [],
@@ -128,10 +129,10 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
     ];
 
     this.recordedBoundaryTypes = [
-      'Inside', // Default. Specifies to return the recorded values on the inside of the requested time range as the first and last values. 
+      'Inside', // Default. Specifies to return the recorded values on the inside of the requested time range as the first and last values.
       'Outside', // Specifies to return the recorded values on the outside of the requested time range as the first and last values.
       'Interpolated', //Specifies to create an interpolated value at the end points of the requested time range if a recorded value does not exist at that time.
-    ]
+    ];
 
     this.noDataReplacement = [
       'Null', // replace with nulls
@@ -154,10 +155,12 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
 
   attributeChangeValue = (attributes: Array<SelectableValue<PIWebAPISelectableValue>>): Promise<void> => {
     const query = this.props.query;
-    return new Promise((resolve) => this.setState({ attributes }, () => {
-      this.onChange({ ...query, attributes })
-      resolve();
-    }));
+    return new Promise((resolve) =>
+      this.setState({ attributes }, () => {
+        this.onChange({ ...query, attributes });
+        resolve();
+      })
+    );
   };
 
   // summary calculation basis change event
@@ -395,7 +398,8 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
       }
       this.checkAttributeSegments([], segments).then((): Promise<Array<SelectableValue<PIWebAPISelectableValue>>> => {
         // add new options
-        if (item.value?.type === 'template') { // if it's a variable we need to check for new elements\
+        if (item.value?.type === 'template') {
+          // if it's a variable we need to check for new elements\
           return this.getElementSegments(segments.length + 1, segments).then((elements) => {
             if (elements.length > 0) {
               segments[index].value!.expandable = true;
@@ -435,7 +439,10 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
       ? { type: 'dataserver' }
       : {
           path: this.getSegmentPathUpTo(currentSegment ?? this.state.segments.slice(0), index),
-          afServerWebId: this.state.segments.length > 0 && this.state.segments[0].value ? this.state.segments[0].value.webId : undefined,
+          afServerWebId:
+            this.state.segments.length > 0 && this.state.segments[0].value
+              ? this.state.segments[0].value.webId
+              : undefined,
         };
 
     if (query.isPiPoint && datasource.piserver?.name) {
@@ -738,7 +745,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
     const { datasource } = this.props;
     const webId = this.piServer[0]?.value?.webId;
     // the configured server's WebId is looked up the first time it is needed
-    return datasource.piserver?.name ? (await datasource.getPiServerWebId()) ?? webId : webId;
+    return datasource.piserver?.name ? ((await datasource.getPiServerWebId()) ?? webId) : webId;
   }
 
   /**
@@ -925,8 +932,8 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
     const metricsQuery = defaults({ ...query }, defaultQuery) as PIWebAPIQuery;
     const { segments, attributes, summary, isPiPoint } = metricsQuery;
 
-    let segmentsArray: Array<SelectableValue<PIWebAPISelectableValue>> = force ? [] : segments?.slice(0) ?? [];
-    let attributesArray: Array<SelectableValue<PIWebAPISelectableValue>> = force ? [] : attributes?.slice(0) ?? [];
+    let segmentsArray: Array<SelectableValue<PIWebAPISelectableValue>> = force ? [] : (segments?.slice(0) ?? []);
+    let attributesArray: Array<SelectableValue<PIWebAPISelectableValue>> = force ? [] : (attributes?.slice(0) ?? []);
     let summariesArray = summary?.types ?? [];
 
     if (!isPiPoint && segmentsArray.length === 0) {
@@ -955,7 +962,8 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
         attributesArray = targetAttributes(query.target.split(';').slice(1));
       }
     }
-    const opened = attributesArray.length && !query.attributes?.length ? { ...query, attributes: attributesArray } : query;
+    const opened =
+      attributesArray.length && !query.attributes?.length ? { ...query, attributes: attributesArray } : query;
     this.updateArray(segmentsArray, attributesArray, summariesArray, !!isPiPoint, () => {
       this.onChange(opened, false);
     });
@@ -1007,13 +1015,13 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
   };
 
   isValidQuery = (query: PIWebAPIQuery): boolean => {
-    if (query.target && query.target.length > 0 && query.target !== ";") {
+    if (query.target && query.target.length > 0 && query.target !== ';') {
       query.target = query.target.trim();
-      const targetSplit = query.target.split(";", 2);
+      const targetSplit = query.target.split(';', 2);
       return targetSplit.length === 2 && targetSplit[0].length > 0 && targetSplit[1].length > 0;
     }
     return false;
-  }
+  };
 
   stateCallback = () => {
     const query = this.props.query as PIWebAPIQuery;
@@ -1228,7 +1236,9 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
           {!streaming && (
             <InlineField
               label="Use Last Value"
-              tooltip={"Returns values of the attributes for an Element or Pi Point at the specified end time (StreamSet GetValues)."}
+              tooltip={
+                'Returns values of the attributes for an Element or Pi Point at the specified end time (StreamSet GetValues).'
+              }
               labelWidth={LABEL_WIDTH}
             >
               <InlineSwitch
@@ -1249,7 +1259,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
           {useLastValue.enable && (
             <InlineField
               label="Ignore end time"
-              tooltip={"Returns End of stream value (StreamSet GetEnd). Ignore selected end time."}
+              tooltip={'Returns End of stream value (StreamSet GetEnd). Ignore selected end time.'}
               labelWidth={LABEL_WIDTH}
             >
               <InlineSwitch
@@ -1257,7 +1267,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
                 onChange={() =>
                   this.onChange({
                     ...metricsQuery,
-                    recordedValues: { enable: !recordedValues.enable , boundaryType: 'Inside' },
+                    recordedValues: { enable: !recordedValues.enable, boundaryType: 'Inside' },
                   })
                 }
               />
@@ -1280,13 +1290,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             tooltip={'Replacement for bad quality values.'}
           >
             <Segment
-              Component={
-                <CustomLabelComponent
-                  width={LABEL_WIDTH * 4}
-                  value={{ value: nodata }}
-                  label={nodata}
-                />
-              }
+              Component={<CustomLabelComponent width={LABEL_WIDTH * 4} value={{ value: nodata }} label={nodata} />}
               onChange={this.calcNoDataValueChanged}
               options={this.getNoDataSegments()}
               allowCustomValue
@@ -1295,7 +1299,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
           {this.props.datasource.useUnitConfig && (
             <InlineField
               label="Use unit from datapoints"
-              tooltip={"Use unit in label from PI tag or PI AF attribute"}
+              tooltip={'Use unit in label from PI tag or PI AF attribute'}
               labelWidth={LABEL_WIDTH}
             >
               <InlineSwitch
@@ -1310,13 +1314,17 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             </InlineField>
           )}
         </InlineFieldRow>
-        
+
         {!streaming && (interpolate.enable || (!useLastValue.enable && !recordedValues.enable && !summary.enable)) && (
           <InlineFieldRow>
             <InlineField
-              label={!!expression ? "Interval Values" : "Interpolate"}
+              label={!!expression ? 'Interval Values' : 'Interpolate'}
               labelWidth={LABEL_WIDTH}
-              tooltip={!!expression ? '' : 'Returns interpolated values of attributes for an element or pi point over the specified time range at the specified sampling interval (StreamSet GetInterpolated).'}
+              tooltip={
+                !!expression
+                  ? ''
+                  : 'Returns interpolated values of attributes for an element or pi point over the specified time range at the specified sampling interval (StreamSet GetInterpolated).'
+              }
             >
               <InlineSwitch
                 value={interpolate.enable}
@@ -1333,7 +1341,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             </InlineField>
             <InlineField
               disabled={!interpolate.enable}
-              label={!!expression ? "Interval Period" : "Interpolate Period"}
+              label={!!expression ? 'Interval Period' : 'Interpolate Period'}
               labelWidth={LABEL_WIDTH}
               tooltip={"Override time between sampling, e.g. '30s'. Defaults to timespan/chart width."}
             >
@@ -1355,14 +1363,21 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             <InlineField
               label="Recorded Values"
               labelWidth={LABEL_WIDTH}
-              tooltip={'Returns recorded values of the attributes for an element, event frame, or attribute (StreamSet GetRecorded).'}
+              tooltip={
+                'Returns recorded values of the attributes for an element, event frame, or attribute (StreamSet GetRecorded).'
+              }
             >
               <InlineSwitch
                 value={recordedValues.enable}
                 onChange={() =>
                   this.onChange({
                     ...metricsQuery,
-                    recordedValues: { ...recordedValues, enable: !recordedValues.enable, maxNumber: undefined, boundaryType: 'Inside' },
+                    recordedValues: {
+                      ...recordedValues,
+                      enable: !recordedValues.enable,
+                      maxNumber: undefined,
+                      boundaryType: 'Inside',
+                    },
                     useLastValue: defaultQuery.useLastValue!,
                     interpolate: defaultQuery.interpolate!,
                     summary: defaultQuery.summary!,
@@ -1394,23 +1409,21 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             <InlineField
               label="Boundary Type"
               labelWidth={LABEL_WIDTH}
-              tooltip={
-                'Defines the behavior of data retrieval at the end points of a specified time range.'
-              }
-              >
-                <Segment
-                  Component={
-                    <CustomLabelComponent
-                      width={LABEL_WIDTH * 4}
-                      // the backend uses Inside when the boundary type is not set
-                      value={{ value: recordedValues?.boundaryType ?? 'Inside' }}
-                      label={recordedValues?.boundaryType ?? 'Inside'}
-                    />
-                  }
-                  onChange={this.recordedBoundaryTypeValueChanged}
-                  options={this.getRecordedBoundaryTypeSegments()}
-                  allowCustomValue
-                />
+              tooltip={'Defines the behavior of data retrieval at the end points of a specified time range.'}
+            >
+              <Segment
+                Component={
+                  <CustomLabelComponent
+                    width={LABEL_WIDTH * 4}
+                    // the backend uses Inside when the boundary type is not set
+                    value={{ value: recordedValues?.boundaryType ?? 'Inside' }}
+                    label={recordedValues?.boundaryType ?? 'Inside'}
+                  />
+                }
+                onChange={this.recordedBoundaryTypeValueChanged}
+                options={this.getRecordedBoundaryTypeSegments()}
+                allowCustomValue
+              />
             </InlineField>
           </InlineFieldRow>
         )}
@@ -1420,14 +1433,16 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
             <InlineField
               label="Summary Enable"
               labelWidth={LABEL_WIDTH}
-              tooltip={'Returns summary values of the attributes for an element, event frame or attribute (StreamSet GetSummaries).'}
+              tooltip={
+                'Returns summary values of the attributes for an element, event frame or attribute (StreamSet GetSummaries).'
+              }
             >
               <InlineSwitch
                 value={summary?.enable}
                 onChange={() =>
                   this.onChange({
                     ...metricsQuery,
-                    summary: { ...summary, enable: !(summary?.enable) },
+                    summary: { ...summary, enable: !summary?.enable },
                     useLastValue: defaultQuery.useLastValue!,
                     recordedValues: defaultQuery.recordedValues!,
                     interpolate: defaultQuery.interpolate!,
@@ -1457,10 +1472,10 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
                 allowCustomValue
               />
             </InlineField>
-            <InlineField 
+            <InlineField
               disabled={!summary?.enable}
-              label="Summaries Types" 
-              labelWidth={LABEL_WIDTH} 
+              label="Summaries Types"
+              labelWidth={LABEL_WIDTH}
               tooltip={'PI Web API summary options.'}
             >
               <InlineFieldRow>
@@ -1492,15 +1507,14 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
         )}
         {summary?.enable && (
           <InlineFieldRow>
-            <InlineField 
-              label="Enable interval" 
-              labelWidth={LABEL_WIDTH}
-              tooltip={'Enable summary type interval.'}
-            >
+            <InlineField label="Enable interval" labelWidth={LABEL_WIDTH} tooltip={'Enable summary type interval.'}>
               <InlineSwitch
                 value={!!summary?.sampleTypeInterval}
                 onChange={() =>
-                  this.onChange({ ...metricsQuery, summary: { ...summary, sampleTypeInterval: !(summary?.sampleTypeInterval) } })
+                  this.onChange({
+                    ...metricsQuery,
+                    summary: { ...summary, sampleTypeInterval: !summary?.sampleTypeInterval },
+                  })
                 }
               />
             </InlineField>
@@ -1508,7 +1522,9 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
               disabled={!summary.sampleTypeInterval}
               label="Sample Interval"
               labelWidth={LABEL_WIDTH}
-              tooltip={"A time span specifies how often the filter expression is evaluated when computing the summary for an interval, if the sampleType is enable."}
+              tooltip={
+                'A time span specifies how often the filter expression is evaluated when computing the summary for an interval, if the sampleType is enable.'
+              }
             >
               <Input
                 onBlur={onRunQuery}
@@ -1548,19 +1564,27 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
               <InlineSwitch
                 value={enableStreaming.enable}
                 onChange={() =>
-                  this.onChange({ ...metricsQuery, enableStreaming: { ...enableStreaming, enable: !enableStreaming.enable } })
+                  this.onChange({
+                    ...metricsQuery,
+                    enableStreaming: { ...enableStreaming, enable: !enableStreaming.enable },
+                  })
                 }
               />
             </InlineField>
             <InlineField
               label="Streaming variable"
               labelWidth={LABEL_WIDTH}
-              tooltip={'Optional dashboard variable that overrides the streaming toggle. E.g. $streamingEnabled. The variable should resolve to true or false.'}
+              tooltip={
+                'Optional dashboard variable that overrides the streaming toggle. E.g. $streamingEnabled. The variable should resolve to true or false.'
+              }
             >
               <Input
                 value={enableStreaming.variable ?? ''}
                 onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                  this.onChange({ ...metricsQuery, enableStreaming: { ...enableStreaming, variable: event.target.value } })
+                  this.onChange({
+                    ...metricsQuery,
+                    enableStreaming: { ...enableStreaming, variable: event.target.value },
+                  })
                 }
                 onBlur={onRunQuery}
                 placeholder="$variable"
@@ -1639,7 +1663,7 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
           <InlineField
             label="Ignore API Error?"
             labelWidth={LABEL_WIDTH}
-            tooltip={'Don\'t present errors from PiWebAPI in the panel.'}
+            tooltip={"Don't present errors from PiWebAPI in the panel."}
           >
             <InlineSwitch value={hideError} onChange={this.onHideErrorChange} />
           </InlineField>

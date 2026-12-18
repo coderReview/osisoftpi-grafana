@@ -1,6 +1,6 @@
 name: Bug report
 description: Something does not work as expected
-labels: ["bug"]
+labels: ['bug']
 body:
   - type: markdown
     attributes:
@@ -27,21 +27,21 @@ body:
     id: plugin-version
     attributes:
       label: Plugin version
-      placeholder: "6.0.0"
+      placeholder: '6.0.0'
     validations:
       required: true
   - type: input
     id: grafana-version
     attributes:
       label: Grafana version
-      placeholder: "12.4.1"
+      placeholder: '12.4.1'
     validations:
       required: true
   - type: input
     id: piwebapi-version
     attributes:
       label: PI Web API version
-      placeholder: "2023 SP1"
+      placeholder: '2023 SP1'
   - type: dropdown
     id: area
     attributes:

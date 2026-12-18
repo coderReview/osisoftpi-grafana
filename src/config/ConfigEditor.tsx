@@ -91,7 +91,7 @@ export class PIWebAPIConfigEditor extends PureComponent<Props, State> {
     const { onOptionsChange, options } = this.props;
     const jsonData = {
       ...options.jsonData,
-      useExperimental : event.target.checked,
+      useExperimental: event.target.checked,
     };
     onOptionsChange({ ...options, jsonData });
   };
@@ -157,17 +157,29 @@ export class PIWebAPIConfigEditor extends PureComponent<Props, State> {
             </InlineField>
           </div>
           <div className="gf-form-inline">
-            <InlineField label="Enable New Data Format" labelWidth={26} tooltip={'Allow new extended format in data frames'}>
+            <InlineField
+              label="Enable New Data Format"
+              labelWidth={26}
+              tooltip={'Allow new extended format in data frames'}
+            >
               <InlineSwitch value={options.jsonData.newFormat} onChange={this.onNewFormatChange} />
             </InlineField>
           </div>
           <div className="gf-form-inline">
-            <InlineField label="Enable Unit From Data" labelWidth={26} tooltip={'Add units defined in PI to data frames'}>
+            <InlineField
+              label="Enable Unit From Data"
+              labelWidth={26}
+              tooltip={'Add units defined in PI to data frames'}
+            >
               <InlineSwitch value={options.jsonData.useUnit} onChange={this.onUseUnitChange} />
             </InlineField>
           </div>
           <div className="gf-form-inline">
-            <InlineField label="Enable Streaming Support" labelWidth={26} tooltip={'Stream live PI tag values via WebSocket'}>
+            <InlineField
+              label="Enable Streaming Support"
+              labelWidth={26}
+              tooltip={'Stream live PI tag values via WebSocket'}
+            >
               <InlineSwitch value={options.jsonData.useStreaming} onChange={this.onUseStreamingChange} />
             </InlineField>
           </div>
@@ -217,17 +229,21 @@ export class PIWebAPIConfigEditor extends PureComponent<Props, State> {
 
         <div className="gf-form-group">
           <div className="gf-form-inline">
-              <InlineField label="Enable Experimental Features" labelWidth={26}>
-                <InlineSwitch value={options.jsonData.useExperimental} onChange={this.onUseExperimentalChange} />
+            <InlineField label="Enable Experimental Features" labelWidth={26}>
+              <InlineSwitch value={options.jsonData.useExperimental} onChange={this.onUseExperimentalChange} />
+            </InlineField>
+          </div>
+          {options.jsonData.useExperimental && (
+            <div className="gf-form-inline">
+              <InlineField
+                label="Enable Response Cache"
+                labelWidth={26}
+                tooltip={'Use cached response when API returns error'}
+              >
+                <InlineSwitch value={options.jsonData.useResponseCache} onChange={this.onUseResponseCacheChange} />
               </InlineField>
             </div>
-            {options.jsonData.useExperimental && (
-              <div className="gf-form-inline">
-                <InlineField label="Enable Response Cache" labelWidth={26} tooltip={'Use cached response when API returns error'}>
-                  <InlineSwitch value={options.jsonData.useResponseCache} onChange={this.onUseResponseCacheChange} />
-                </InlineField>
-              </div>
-            )}
+          )}
         </div>
       </div>
     );
