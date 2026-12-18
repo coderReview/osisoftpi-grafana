@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.1
+
+- Fixed an "Unauthorized" error shown on externally shared dashboards: the plugin no longer looks up the configured PI server when the datasource loads, only when the query editor searches PI points - issue GridProtectionAlliance/osisoftpi-grafana#198
+
 ## 6.0.0
 
 - Fixed compressed PI Web API responses being returned as binary by the resource proxy or failing JSON parsing in queries when the browser's Accept-Encoding header was forwarded; the backend now negotiates and decompresses gzip itself.

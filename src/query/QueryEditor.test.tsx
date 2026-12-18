@@ -16,6 +16,7 @@ const createDatasource = (overrides: Record<string, unknown> = {}) => ({
   afserver: { name: 'AFSIM' },
   afdatabase: { name: 'TankControlSim' },
   piserver: { name: 'PISIM', webid: 'pisim-id' },
+  getPiServerWebId: jest.fn(() => Promise.resolve('pisim-id')),
   piPointConfig: true,
   useUnitConfig: false,
   useStreaming: false,
@@ -177,6 +178,22 @@ describe('PIWebAPIQueryEditor', () => {
         { type: 'template', value: '${point}', expandable: false },
       ]);
       expect(screen.getByText('T-101.Level')).toBeInTheDocument();
+    });
+
+    it('searches the PI points on the configured PI server, looked up when first needed', async () => {
+      const datasource = createDatasource({
+        piserver: { name: 'PISIM', webid: undefined },
+        getPiServerWebId: jest.fn(() => Promise.resolve('P1')),
+      });
+      const { ref } = await renderEditor(piQuery(), datasource);
+
+      await ref.current!.getAttributeSegmentsPI('P-101');
+
+      expect(datasource.getPiServerWebId).toHaveBeenCalled();
+      expect(datasource.metricFindQuery).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'pipoint', webId: 'P1', pointName: 'P-101*' }),
+        expect.anything()
+      );
     });
 
     it('offers the remove option first without typed text', async () => {

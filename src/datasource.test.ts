@@ -260,17 +260,52 @@ describe('PI point search', () => {
 describe('constructor', () => {
   afterAll(() => delete (PiWebAPIDatasource.prototype as any).getResource);
 
-  it('only looks up the WebId of the configured PI server, and ignores a failed lookup', async () => {
+  it('makes no request, so that dashboards shared externally show no error (issue GridProtectionAlliance/osisoftpi-grafana#198)', async () => {
     const requests: string[] = [];
     (PiWebAPIDatasource.prototype as any).getResource = (path: string) => {
       requests.push(path);
-      return Promise.reject(new Error('Not found'));
+      return Promise.reject(new Error('Unauthorized'));
     };
     const ds = newDatasource({ piserver: 'PISIM', afserver: 'AFSIM', afdatabase: 'TankControlSim' });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(requests).toEqual(['/dataservers?name=PISIM']);
+    expect(requests).toEqual([]);
     expect(ds.piserver.webid).toBeUndefined();
     expect(ds.afserver.name).toBe('AFSIM');
+  });
+});
+
+describe('getPiServerWebId', () => {
+  afterAll(() => delete (PiWebAPIDatasource.prototype as any).getResource);
+
+  function datasource(piserver: string | undefined, response: () => Promise<unknown>) {
+    const requests: string[] = [];
+    (PiWebAPIDatasource.prototype as any).getResource = (path: string) => {
+      requests.push(path);
+      return response();
+    };
+    return { ds: newDatasource({ piserver }), requests };
+  }
+
+  it('looks up the WebId of the configured PI server once', async () => {
+    const { ds, requests } = datasource('PISIM', () => Promise.resolve({ WebId: 'P1' }));
+    expect(await Promise.all([ds.getPiServerWebId(), ds.getPiServerWebId()])).toEqual(['P1', 'P1']);
+    expect(await ds.getPiServerWebId()).toBe('P1');
+    expect(ds.piserver.webid).toBe('P1');
+    expect(requests).toEqual(['/dataservers?name=PISIM']);
+  });
+
+  it('ignores a failed lookup and tries again the next time', async () => {
+    const { ds, requests } = datasource('PISIM', () => Promise.reject(new Error('Not found')));
+    expect(await ds.getPiServerWebId()).toBeUndefined();
+    expect(await ds.getPiServerWebId()).toBeUndefined();
+    expect(ds.piserver.webid).toBeUndefined();
+    expect(requests).toEqual(['/dataservers?name=PISIM', '/dataservers?name=PISIM']);
+  });
+
+  it('makes no request without a configured PI server', async () => {
+    const { ds, requests } = datasource(undefined, () => Promise.resolve({ WebId: 'P1' }));
+    expect(await ds.getPiServerWebId()).toBeUndefined();
+    expect(requests).toEqual([]);
   });
 });
 
@@ -324,7 +359,6 @@ describe('variableQuery', () => {
       { jsonData, uid: 'pi' } as unknown as DataSourceInstanceSettings<PIWebAPIDataSourceJsonData>,
       templateSrv
     );
-    requests.length = 0; // the constructor looks up the configured servers
     return { ds, requests };
   }
 

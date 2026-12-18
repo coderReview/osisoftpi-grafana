@@ -43,6 +43,7 @@ export class PiWebAPIDatasource extends DataSourceWithBackend<PIWebAPIQuery, PIW
   piPointConfig: boolean;
   useUnitConfig: boolean;
   useStreaming: boolean;
+  private piServerLookup?: Promise<string | undefined>;
 
   constructor(
     instanceSettings: DataSourceInstanceSettings<PIWebAPIDataSourceJsonData>,
@@ -85,11 +86,28 @@ export class PiWebAPIDatasource extends DataSourceWithBackend<PIWebAPIQuery, PIW
         return of(this.eventFrameToAnnotation(anno, data));
       },
     };
+  }
 
-    // the query editor uses the WebId of the configured PI server; a wrong name only leaves it unset
-    this.getDataServer(this.piserver.name)
+  /**
+   * The WebId of the PI server configured in the datasource, used by the query editor to search PI points.
+   * It is looked up when the editor first needs it, not when the datasource is created: dashboards that only run
+   * queries (e.g. externally shared dashboards, whose viewers may not call the datasource resources) make no request
+   * for it - issue GridProtectionAlliance/osisoftpi-grafana#198. A wrong name only leaves it unset.
+   */
+  getPiServerWebId(): Promise<string | undefined> {
+    if (!this.piserver.name) {
+      return Promise.resolve(undefined);
+    }
+    if (this.piserver.webid) {
+      return Promise.resolve(this.piserver.webid);
+    }
+    this.piServerLookup ??= this.getDataServer(this.piserver.name)
       .then((result: PiwebapiRsp) => (this.piserver.webid = result.WebId))
-      .catch(() => undefined);
+      .catch(() => {
+        this.piServerLookup = undefined;
+        return undefined;
+      });
+    return this.piServerLookup;
   }
 
   /**

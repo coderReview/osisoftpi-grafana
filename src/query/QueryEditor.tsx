@@ -517,14 +517,19 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
   // get the list of attributes for the user interface - PI
   getAttributeSegmentsPI = (attributeText?: string): Promise<Array<SelectableValue<PIWebAPISelectableValue>>> => {
     const { datasource, query, data } = this.props;
-    const findQuery = {
-      path: '',
-      webId: this.getSelectedPIServer(),
-      pointName: (attributeText ?? '') + '*',
-      type: 'pipoint',
-    };
-    return datasource
-      .metricFindQuery(findQuery, Object.assign(data?.request?.scopedVars ?? {}, { isPiPoint: query.isPiPoint }))
+    return this.getSelectedPIServer()
+      .then((webId) => {
+        const findQuery = {
+          path: '',
+          webId,
+          pointName: (attributeText ?? '') + '*',
+          type: 'pipoint',
+        };
+        return datasource.metricFindQuery(
+          findQuery,
+          Object.assign(data?.request?.scopedVars ?? {}, { isPiPoint: query.isPiPoint })
+        );
+      })
       .then((items: any[]) => {
         this.setError(undefined);
         return map(items, (item: any) => {
@@ -729,11 +734,11 @@ export class PIWebAPIQueryEditor extends PureComponent<Props, State> {
    *
    * @memberOf PIWebAPIQueryEditor
    */
-  getSelectedPIServer() {
-    const { piserver } = this.props.datasource;
+  async getSelectedPIServer(): Promise<string | undefined> {
+    const { datasource } = this.props;
     const webId = this.piServer[0]?.value?.webId;
-    // the configured server's WebId is looked up when the datasource is created
-    return piserver?.name ? piserver.webid ?? webId : webId;
+    // the configured server's WebId is looked up the first time it is needed
+    return datasource.piserver?.name ? (await datasource.getPiServerWebId()) ?? webId : webId;
   }
 
   /**
